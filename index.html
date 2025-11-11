@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Transitions API デモ</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎨 View Transitions API デモ</h1>
+            <p class="subtitle">初心者向けのシンプルなサンプル集</p>
+        </header>
+
+        <!-- タブナビゲーション -->
+        <nav class="tabs">
+            <button class="tab-btn active" data-tab="demo1">基本的なトランジション</button>
+            <button class="tab-btn" data-tab="demo2">名前付きトランジション</button>
+            <button class="tab-btn" data-tab="demo3">カード展開</button>
+            <button class="tab-btn" data-tab="demo4">リスト並び替え</button>
+        </nav>
+
+        <!-- デモ1: 基本的なトランジション -->
+        <section id="demo1" class="demo-section active">
+            <h2>デモ1: 基本的なトランジション</h2>
+            <p class="description">
+                <code>document.startViewTransition()</code>を使用した最もシンプルな例です。
+                ボタンをクリックすると、背景色とテキストがスムーズに変化します。
+            </p>
+            <div class="demo-area">
+                <div id="basic-box" class="box">
+                    <h3>クリックしてください！</h3>
+                    <p>状態: <span id="basic-state">A</span></p>
+                </div>
+                <button id="basic-btn" class="demo-btn">トランジションを実行</button>
+            </div>
+        </section>
+
+        <!-- デモ2: 名前付きトランジション -->
+        <section id="demo2" class="demo-section">
+            <h2>デモ2: 名前付きトランジション</h2>
+            <p class="description">
+                <code>view-transition-name</code>を使用して、特定の要素だけをアニメーションします。
+                アバターと名前だけがアニメーションし、他の要素はクロスフェードします。
+            </p>
+            <div class="demo-area">
+                <div id="profile-card" class="profile-card">
+                    <div class="profile-avatar" id="profile-avatar">👤</div>
+                    <div class="profile-info">
+                        <h3 id="profile-name">田中 太郎</h3>
+                        <p id="profile-role">フロントエンド開発者</p>
+                        <p id="profile-bio">View Transitionsを学習中です</p>
+                    </div>
+                </div>
+                <button id="profile-btn" class="demo-btn">プロフィールを切り替え</button>
+            </div>
+        </section>
+
+        <!-- デモ3: カード展開 -->
+        <section id="demo3" class="demo-section">
+            <h2>デモ3: カード展開</h2>
+            <p class="description">
+                小さなカードをクリックすると、詳細ビューに展開します。
+                実際のアプリケーションでよく使われるパターンです。
+            </p>
+            <div class="demo-area">
+                <div id="cards-container" class="cards-grid">
+                    <div class="card" data-id="1">
+                        <div class="card-image">🎨</div>
+                        <h3>デザイン</h3>
+                        <p>クリックして詳細を見る</p>
+                    </div>
+                    <div class="card" data-id="2">
+                        <div class="card-image">💻</div>
+                        <h3>コーディング</h3>
+                        <p>クリックして詳細を見る</p>
+                    </div>
+                    <div class="card" data-id="3">
+                        <div class="card-image">🚀</div>
+                        <h3>デプロイ</h3>
+                        <p>クリックして詳細を見る</p>
+                    </div>
+                </div>
+                <div id="card-detail" class="card-detail hidden">
+                    <button id="close-detail" class="close-btn">×</button>
+                    <div class="detail-image" id="detail-image">🎨</div>
+                    <h2 id="detail-title">タイトル</h2>
+                    <p id="detail-description">詳細な説明がここに表示されます。View Transitions APIにより、カードから詳細ビューへスムーズに遷移します。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- デモ4: リスト並び替え -->
+        <section id="demo4" class="demo-section">
+            <h2>デモ4: リスト並び替え</h2>
+            <p class="description">
+                リストの順序を変更すると、要素が新しい位置へスムーズに移動します。
+                各要素に一意の<code>view-transition-name</code>を設定することで実現します。
+            </p>
+            <div class="demo-area">
+                <div id="list-container" class="list-container">
+                    <div class="list-item" data-id="item1">
+                        <span class="item-emoji">🍎</span>
+                        <span class="item-text">りんご</span>
+                    </div>
+                    <div class="list-item" data-id="item2">
+                        <span class="item-emoji">🍌</span>
+                        <span class="item-text">バナナ</span>
+                    </div>
+                    <div class="list-item" data-id="item3">
+                        <span class="item-emoji">🍊</span>
+                        <span class="item-text">オレンジ</span>
+                    </div>
+                    <div class="list-item" data-id="item4">
+                        <span class="item-emoji">🍇</span>
+                        <span class="item-text">ぶどう</span>
+                    </div>
+                    <div class="list-item" data-id="item5">
+                        <span class="item-emoji">🍓</span>
+                        <span class="item-text">いちご</span>
+                    </div>
+                </div>
+                <div class="button-group">
+                    <button id="shuffle-btn" class="demo-btn">シャッフル</button>
+                    <button id="sort-btn" class="demo-btn">元に戻す</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ブラウザサポート通知 -->
+        <div id="browser-warning" class="warning hidden">
+            ⚠️ お使いのブラウザはView Transitions APIをサポートしていません。
+            Chrome 111+、Edge 111+、またはOpera 97+をご使用ください。
+        </div>
+
+        <footer>
+            <p>
+                <a href="https://developer.mozilla.org/en-US/docs/Web/API/View_Transitions_API" target="_blank">
+                    View Transitions API - MDN
+                </a>
+            </p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
